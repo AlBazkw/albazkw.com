@@ -34,6 +34,38 @@ module.exports = {
     },
   },
 
+  used: {
+    slug: 'used-ac-units.html',
+    ar: {
+      h1: 'مكيفات مستعملة للبيع في الكويت',
+      title: 'مكيفات مستعملة للبيع في الكويت | الباز الهندسية',
+      desc: 'مكيفات ووحدات تكييف مستعملة للبيع في الكويت من الباز الهندسية، مع التركيب عند الطلب وقطع الغيار. اتصل لمعرفة المتوفر اليوم وسعره.',
+      intro: 'نبيع مكيفات ووحدات تكييف مستعملة في الكويت، إلى جانب الوحدات الجديدة. المتوفر يتغيّر باستمرار، فاتصل أو أرسل لنا النوع والحجم الذي تحتاجه، ونخبرك بالموجود وسعره.',
+      faq: [
+        ['هل تبيعون مكيفات مستعملة؟', 'نعم. نبيع مكيفات مستعملة إلى جانب الوحدات الجديدة، ولنا فرعان في الري وأمغرة. اتصل قبل الزيارة لنخبرك أين تجد الوحدة التي تحتاجها.'],
+        ['كيف أعرف المتوفر والسعر؟', 'اتصل بنا أو أرسل نوع الوحدة وحجمها بالطن ومنطقتك. المتوفر يتغيّر باستمرار، فنخبرك بالموجود في حينه وسعره.'],
+        ['هل أشتري مكيفاً مستعملاً أم جديداً؟', 'المستعمل يناسب من يريد تكلفة أقل لغرفة إضافية أو لاستخدام مؤقت. الجديد، وخصوصاً الإنفرتر، يستهلك كهرباء أقل ويناسب التشغيل اليومي الطويل. نبيع النوعين ونقول لك بصراحة أيهما أنسب لك.'],
+        ['ما حجم المكيف الذي أحتاجه لغرفة في الكويت؟', 'كقاعدة عامة، حرارة الكويت تحتاج نحو طن تبريد واحد لكل 12 إلى 15 متراً مربعاً، وأكثر للأدوار العليا والغرف المواجهة للغرب والنوافذ الكبيرة.'],
+        ['هل تركّبون المكيف المستعمل؟', 'نعم، عند الطلب. فنيّونا يركّبون الوحدة: مواسير النحاس والتصريف والتوصيل الكهربائي، ثم التشغيل والتأكد من التبريد.'],
+        ['هل تشترون مكيفي القديم؟', 'نعم. نشتري المكيفات القديمة والمستعملة، شغّالة أو معطّلة، من أي ماركة.'],
+      ],
+    },
+    en: {
+      h1: 'Used AC units for sale in Kuwait',
+      title: 'Used AC Units for Sale in Kuwait | Al Baz Engineering',
+      desc: 'Used air conditioners for sale in Kuwait from Al Baz Engineering, with installation on request and spare parts in stock. Call to ask what is available today.',
+      intro: 'We sell used air conditioners in Kuwait, as well as new ones. Stock changes all the time, so call or send us the type and size you need, and we tell you what we have and its price.',
+      faq: [
+        ['Do you sell used AC units?', 'Yes. We sell used air conditioners as well as new ones, and we have branches in Al Rai and Amghara. Call before you visit so we can tell you where the unit you need is.'],
+        ['How do I find out what is available and the price?', 'Call us, or send the type of unit, its size in tons and your area. Stock changes all the time, so we tell you what we have at that moment and its price.'],
+        ['Should I buy a used or a new air conditioner?', 'A used unit suits a lower budget for a spare room or temporary use. A new unit, an inverter above all, uses less electricity and suits long daily running. We sell both and tell you straight which fits better.'],
+        ['What size AC do I need for a room in Kuwait?', 'As a rule of thumb, Kuwait’s heat needs roughly 1 ton of cooling for every 12 to 15 square metres, more for top floors, west-facing rooms and large windows.'],
+        ['Do you install used units?', 'Yes, on request. Our own technicians fit the unit: copper piping, drainage and the electrical connection, then commissioning to confirm it cools as it should.'],
+        ['Do you buy my old air conditioner?', 'Yes. We buy old and used air conditioners, working or faulty, from any brand.'],
+      ],
+    },
+  },
+
   replace: {
     slug: 'ac-replacement.html',
     ar: {

@@ -64,6 +64,13 @@ const SERVICES = [
     en: { t: 'New units, sold and installed', lead: 'New units at fair prices, installed to last. Supply only, or supplied and installed. We size the unit to the space and the Kuwait heat, not to the catalogue.',
       alt: 'A split AC unit installed in a modern living room',
       rows: ['Split units from 1 to 3 ton', 'Window, cassette and ducted units from 2 to 5 ton', 'Package units from 5 to 10 ton for halls, shops and warehouses', 'Copper piping, drainage and electrical connection included', 'Vacuum, leak test, gas charge and commissioning on every install', 'Bulk supply pricing for contractors and building owners'] } },
+  { id: 'used', photo: 'rooftop-unit-gulf', lat: 'Used units',
+    ar: { t: 'مكيفات مستعملة للبيع', lead: 'ليست كل غرفة تحتاج وحدة جديدة. نبيع مكيفات مستعملة لمن يريد تبريداً بتكلفة أقل: لغرفة إضافية، أو سكن مؤقت، أو محل أو مستودع.',
+      alt: 'وحدة تكييف خارجية على سطح مبنى',
+      rows: ['المتوفر يتغيّر باستمرار: اتصل لمعرفة الموجود اليوم', 'أخبرنا بالنوع والحجم الذي تحتاجه، سبليت أو شباك أو غيرهما', 'نساعدك في اختيار الحجم المناسب للغرفة', 'تركيب على يد فنيّينا عند الطلب', 'قطع غيار متوفرة لدينا', 'ونشتري وحدتك القديمة إن أردت بيعها'] },
+    en: { t: 'Used units for sale', lead: 'Not every room needs a brand-new unit. We sell used air conditioners for when a lower cost matters most: a spare room, temporary housing, a shop or a store room.',
+      alt: 'An outdoor air conditioning unit on a rooftop',
+      rows: ['Stock changes all the time: call to ask what is in today', 'Tell us the type and size you need, split, window or other', 'Help choosing the right size for the room', 'Installed by our own technicians on request', 'Spare parts in stock', 'And we buy your old unit if you want to sell it'] } },
   { id: 'replace', photo: 'technician-gauges-2', lat: 'Replace & upgrade',
     ar: { t: 'استبدال وتحديث المكيفات القديمة', lead: 'المكيف القديم يكلّفك أكثر كل صيف. نفحصه أولاً ونقول لك بصراحة إذا كان الإصلاح أوفر، وإن كان الاستبدال هو الأصح ننجزه في زيارة واحدة.',
       alt: 'فني يوصل العدادات بوحدة تكييف خارجية',
@@ -120,6 +127,7 @@ const FAQ = {
     ['ما حجم المكيف الذي أحتاجه لغرفة في الكويت؟', 'كقاعدة عامة، حرارة الكويت تحتاج نحو طن تبريد واحد لكل 12 إلى 15 متراً مربعاً، وأكثر للأدوار العليا والغرف المواجهة للغرب والنوافذ الكبيرة. نؤكد الحجم بمعاينة قبل التسعير.'],
     ['ما الفرق بين مكيف السبليت والتكييف السنترال؟', 'مكيف السبليت يبرّد غرفة واحدة بوحدة داخلية وأخرى خارجية. التكييف السنترال (المركزي) يبرّد عدة غرف من وحدة واحدة عبر الدكت، ونظام VRF يشغّل وحدات داخلية كثيرة من وحدة خارجية واحدة مع تحكم مستقل لكل غرفة. نركّب ونصون الأنواع الثلاثة.'],
     ['هل تشترون المكيفات القديمة أو المستعملة؟', 'نعم. نشتري وحدات السبليت والشباك والكاسيت والمخفي والباكج وVRF من أي ماركة وأي عمر، شغّالة أو معطّلة. أرسل صورة للوحدة ولوحة بياناتها لتحصل على سعر في اليوم نفسه. ندفع نقداً أو نخصم القيمة من سعر وحدة جديدة.'],
+    ['هل تبيعون مكيفات مستعملة؟', 'نعم. نبيع مكيفات مستعملة إلى جانب الوحدات الجديدة. المتوفر يتغيّر باستمرار، فاتصل أو أرسل لنا النوع والحجم الذي تحتاجه لنخبرك بالموجود وسعره.'],
     ['هل أصلح مكيفي القديم أم أستبدله؟', 'إذا كانت الوحدة حديثة نسبياً والعطل في المكثف أو موتور المروحة أو تسريب غاز، فالإصلاح عادةً يستحق. أما إذا كانت قديمة، أو تحتاج كمبروسر، أو تعمل بغاز R22، فالاستبدال بوحدة إنفرتر جديدة غالباً أوفر على المدى الطويل، ونخصم قيمة وحدتك القديمة من السعر.'],
     ['كم مرة يجب صيانة المكيف في الكويت؟', 'مع غبار الكويت وموسم التبريد الطويل، يُنصح بتنظيف الفلاتر شهرياً وصيانة الوحدة كل ثلاثة إلى أربعة أشهر، مع فحص شامل قبل الصيف. عقد الصيانة السنوي يجدول ذلك لك.'],
     ['هل تصلحون جميع ماركات المكيفات؟', 'نعم. نصلح وحدات السبليت والشباك والكاسيت والمخفي والباكج وVRF من مختلف الماركات.'],
@@ -128,6 +136,7 @@ const FAQ = {
     ['What size AC do I need for a room in Kuwait?', 'As a rule of thumb, Kuwait’s heat needs roughly 1 ton of cooling for every 12 to 15 square metres, more for top floors, west-facing rooms and large windows. We confirm the size with a survey before quoting.'],
     ['What is the difference between a split AC and central air conditioning?', 'A split AC cools one room with its own indoor and outdoor unit. Central air conditioning cools several rooms from one unit through ducts, and a VRF system runs many indoor units from one outdoor unit with independent control per room. We install and maintain all three.'],
     ['Do you buy old or used AC units?', 'Yes. We buy split, window, cassette, ducted, package and VRF units of any brand and any age, working or not. Send a photo of the unit and its nameplate for a same-day price. We pay cash or take the value off a new unit.'],
+    ['Do you sell used AC units?', 'Yes. We sell used air conditioners as well as new ones. Stock changes all the time, so call or send us the type and size you need and we tell you what we have and its price.'],
     ['Should I repair or replace my old air conditioner?', 'If the unit is fairly new and the fault is a capacitor, fan motor or gas leak, repair is usually worth it. If it is old, needs a compressor, or runs on R22, replacing it with a new inverter unit is usually cheaper over time, and we take the value of your old unit off the price.'],
     ['How often should an air conditioner be serviced in Kuwait?', 'With Kuwait’s dust and long cooling season, clean the filters monthly and have the unit serviced every three to four months, with a full check before summer. An annual maintenance contract schedules this for you.'],
     ['Do you repair all AC brands?', 'Yes. We repair split, window, cassette, ducted, package and VRF units across brands.'],
@@ -136,7 +145,7 @@ const FAQ = {
 
 /* Short link names for the service pages (footer, "other services") */
 const SHORT = {
-  install: ['مكيفات جديدة', 'New AC units'], replace: ['استبدال المكيفات', 'AC replacement'],
+  install: ['مكيفات جديدة', 'New AC units'], used: ['مكيفات مستعملة للبيع', 'Used AC for sale'], replace: ['استبدال المكيفات', 'AC replacement'],
   buyback: ['شراء المكيفات المستعملة', 'We buy used AC'], vrf: ['تكييف مركزي وVRF', 'Central AC & VRF'],
   ducting: ['دكت التكييف', 'AC ducting'], amc: ['صيانة مكيفات', 'AC maintenance'],
   repair: ['تصليح مكيفات', 'AC repair'], parts: ['قطع غيار', 'Spare parts'],
@@ -310,6 +319,7 @@ function build(lang, file) {
     <div class="also">
       <span class="note">${t('وأيضاً', 'Also')}</span>
       <ul class="chips">
+        <li><a class="chip" href="${svc('used')}">${t('مكيفات مستعملة للبيع', 'Used units for sale')}</a></li>
         <li><a class="chip" href="${svc('vrf')}">${t('VRF وتكييف مركزي', 'VRF &amp; central systems')}</a></li>
         <li><a class="chip" href="${svc('ducting')}">${t('دكت وعزل', 'Ducting &amp; insulation')}</a></li>
         <li><a class="chip" href="${svc('amc')}">${t('عقود صيانة', 'Maintenance contracts')}</a></li>
@@ -342,9 +352,9 @@ function build(lang, file) {
     ${ruleHead(3, 'الباز الهندسية', 'ALBAZ Engineering', ['تكييف في الكويت', 'Air conditioning in Kuwait'])}
     <div class="prose">
       ${ar
-        ? `<p>الباز الهندسية شركة تكييف وتبريد في الكويت. نبيع ونركّب <a href="${svc('install')}">مكيفات جديدة سبليت وشباك وكاسيت ومخفي</a>، و<a href="${svc('replace')}">نستبدل ونحدّث المكيفات القديمة</a>، و<a href="${svc('buyback')}">نشتري المكيفات المستعملة</a>، ونصمّم <a href="${svc('vrf')}">أنظمة التكييف السنترال (المركزي) وVRF</a> للفلل والمكاتب والمعارض.</p>
+        ? `<p>الباز الهندسية شركة تكييف وتبريد في الكويت. نبيع ونركّب <a href="${svc('install')}">مكيفات جديدة سبليت وشباك وكاسيت ومخفي</a>، و<a href="${svc('replace')}">نستبدل ونحدّث المكيفات القديمة</a>، و<a href="${svc('buyback')}">نشتري المكيفات المستعملة</a>، و<a href="${svc('used')}">نبيع مكيفات مستعملة</a>، ونصمّم <a href="${svc('vrf')}">أنظمة التكييف السنترال (المركزي) وVRF</a> للفلل والمكاتب والمعارض.</p>
       <p>وبعد التركيب: <a href="${svc('amc')}">عقود صيانة تكييف سنوية</a>، و<a href="${svc('repair')}">إصلاح مكيفات</a>، و<a href="${svc('ducting')}">دكت وعزل</a>، و<a href="${svc('parts')}">قطع غيار</a>، في مدينة الكويت وحولي والفروانية والأحمدي والجهراء ومبارك الكبير.</p>`
-        : `<p>ALBAZ Engineering is an air conditioning and HVAC company in Kuwait. We sell and install <a href="${svc('install')}">new split AC, window, cassette and ducted units</a>, <a href="${svc('replace')}">replace and upgrade old air conditioners</a>, <a href="${svc('buyback')}">buy used AC units</a>, and design <a href="${svc('vrf')}">central air conditioning and VRF systems</a> for villas, offices and showrooms.</p>
+        : `<p>ALBAZ Engineering is an air conditioning and HVAC company in Kuwait. We sell and install <a href="${svc('install')}">new split AC, window, cassette and ducted units</a>, <a href="${svc('replace')}">replace and upgrade old air conditioners</a>, <a href="${svc('buyback')}">buy used AC units</a>, <a href="${svc('used')}">sell used AC units</a>, and design <a href="${svc('vrf')}">central air conditioning and VRF systems</a> for villas, offices and showrooms.</p>
       <p>After the install: <a href="${svc('amc')}">annual AC maintenance contracts</a>, <a href="${svc('repair')}">AC repair</a>, <a href="${svc('ducting')}">ducting and insulation</a> and <a href="${svc('parts')}">spare parts</a>, across Kuwait City, Hawalli, Farwaniya, Ahmadi, Jahra and Mubarak Al-Kabeer.</p>`}
       <p class="note">${t('وحدات جديدة من', 'New units from')}</p>
       <p class="brands lat">${BRANDS}</p>
@@ -423,7 +433,7 @@ function build(lang, file) {
   if (file === 'services.html') {
     main = pageHero('Services · Air conditioning · Kuwait',
       t('بيع. تركيب.<br>استبدال. صيانة', 'Sell. Install.<br>Replace. Maintain'),
-      t('نبيع ونركّب وحدات جديدة، ونستبدل أو نشتري القديمة، ونوفر كل ما يلزم لإبقائها تعمل. ثماني خدمات ينفّذها فنيّونا.', 'New units sold and installed, old units replaced or bought back, and everything needed to keep them running. Eight services, carried out by our own technicians.'))
+      t('نبيع ونركّب وحدات جديدة، ونستبدل أو نشتري القديمة، ونوفر كل ما يلزم لإبقائها تعمل. تسع خدمات ينفّذها فنيّونا.', 'New units sold and installed, old units replaced or bought back, and everything needed to keep them running. Nine services, carried out by our own technicians.'))
       + SERVICES.map((s, i) => {
         const c = s[lang];
         return `
@@ -443,7 +453,7 @@ function build(lang, file) {
       + `
 <section class="section band-bone" id="faq">
   <div class="container">
-    ${ruleHead(9, 'أسئلة شائعة', 'Questions we hear', null)}
+    ${ruleHead(SERVICES.length + 1, 'أسئلة شائعة', 'Questions we hear', null)}
     <div class="faq">
       ${FAQ[lang].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n      ')}
     </div>
@@ -520,7 +530,7 @@ function build(lang, file) {
     <form class="form" id="contact-form" style="padding-top:36px" data-to="${EMAIL}" data-subject="${t('طلب عرض سعر من الموقع', 'Website quote request')}">
       <div class="field"><label for="name">${t('الاسم', 'Name')} *</label><input id="name" name="${t('الاسم', 'Name')}" required autocomplete="name"></div>
       <div class="field"><label for="phone">${t('الهاتف', 'Phone')} *</label><input id="phone" name="${t('الهاتف', 'Phone')}" type="tel" required dir="ltr" placeholder="+965" autocomplete="tel"></div>
-      <div class="field"><label for="need">${t('ماذا تحتاج؟', 'What do you need?')}</label><select id="need" name="${t('الطلب', 'Request')}">${opt(ar ? ['شراء مكيفات جديدة', 'استبدال أو تحديث مكيفات قديمة', 'بيع مكيفاتي القديمة', 'نظام VRF أو مركزي', 'دكت وعزل', 'عقد صيانة سنوي', 'إصلاح', 'قطع غيار', 'أخرى'] : ['Buy new AC units', 'Replace or upgrade old units', 'Sell my old AC units', 'VRF or central system', 'Ducting and insulation', 'Annual maintenance contract', 'Repair', 'Spare parts', 'Other'])}</select></div>
+      <div class="field"><label for="need">${t('ماذا تحتاج؟', 'What do you need?')}</label><select id="need" name="${t('الطلب', 'Request')}">${opt(ar ? ['شراء مكيفات جديدة', 'شراء مكيفات مستعملة', 'استبدال أو تحديث مكيفات قديمة', 'بيع مكيفاتي القديمة', 'نظام VRF أو مركزي', 'دكت وعزل', 'عقد صيانة سنوي', 'إصلاح', 'قطع غيار', 'أخرى'] : ['Buy new AC units', 'Buy used AC units', 'Replace or upgrade old units', 'Sell my old AC units', 'VRF or central system', 'Ducting and insulation', 'Annual maintenance contract', 'Repair', 'Spare parts', 'Other'])}</select></div>
       <div class="field"><label for="property">${t('نوع العقار', 'Property type')}</label><select id="property" name="${t('العقار', 'Property')}">${opt(ar ? ['شقة', 'فيلا', 'مكتب', 'محل أو معرض', 'مستودع أو منشأة صناعية', 'مدرسة أو عيادة أو غير ذلك'] : ['Apartment', 'Villa', 'Office', 'Shop or showroom', 'Warehouse or industrial', 'School, clinic or other'])}</select></div>
       <div class="field wide"><label for="message">${t('التفاصيل', 'Details')} *</label><textarea id="message" name="${t('التفاصيل', 'Details')}" required placeholder="${t('المنطقة، عدد الغرف أو الوحدات، والنظام الحالي وعمره إن كنت تستبدل أو تبيع.', 'Area, number of rooms or units, and the current system and its age if you are replacing or selling.')}"></textarea></div>
       <div class="actions"><button class="btn btn-primary" type="submit">${t('إرسال الطلب', 'Send request')}</button></div>
@@ -669,6 +679,7 @@ ${BRANCHES.map(b => `- ${b.en} branch: ${b.address.streetAddress ? b.address.str
 - Split units from 1 to 3 ton; window, cassette and ducted units from 2 to 5 ton; package units from 5 to 10 ton; VRF outdoor units from 8 to 20 HP.
 - New units supplied from ${BRANDS.replace(/ · /g, ', ')}.
 - Used units bought: split, window, cassette, ducted, package and VRF, any brand, working or faulty.
+- Used units sold as well as new ones. Stock changes; call ${PHONE} to ask what is available.
 
 ## Languages
 - Arabic (default): ${SITE}/
