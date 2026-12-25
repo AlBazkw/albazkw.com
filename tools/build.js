@@ -6,8 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://albazkw.com';
-const PHONE = '+965 9555 0029';
-const TEL = '+96595550029';
+const PHONE = '+965 9663 5111';
+const TEL = '+96596635111';
+const FOUNDED = '2008';
 const EMAIL = 'info@albazkw.com';
 const HANDLE = '@albaz.kw';
 const INSTAGRAM = 'https://www.instagram.com/albaz.kw/';
@@ -141,13 +142,23 @@ const SHORT = {
   repair: ['تصليح مكيفات', 'AC repair'], parts: ['قطع غيار', 'Spare parts'],
 };
 
+/* The two branches. Hours are Saturday to Thursday; both close on Friday.
+   Amghara's address, hours and map come from its Google Business Profile. */
+const BRANCHES = [
+  { id: 'rai', ar: 'الري', en: 'Al Rai', map: MAP, hours: ['8 ص – 8 م', '8 am – 8 pm'], opens: '08:00', closes: '20:00',
+    address: { addressLocality: 'Al Rai', addressRegion: 'Al Farwaniyah' } },
+  { id: 'amghara', ar: 'أمغرة', en: 'Amghara', map: 'https://www.google.com/maps?cid=9788297589522655', hours: ['7 ص – 5 م', '7 am – 5 pm'], opens: '07:00', closes: '17:00',
+    address: { streetAddress: 'Gate 1, Street 3, Yard No. 45', addressLocality: 'Amghara', addressRegion: 'Al Jahra' }, geo: [29.2807373, 47.7240896] },
+];
+const WEEK = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+
 /* Where we work: the six governorates with some of the areas in each */
 const AREAS = [
   { gov: 'Capital', schema: 'Al Asimah', ar: 'العاصمة: مدينة الكويت، الشويخ، كيفان، الروضة، السرة، اليرموك، الصليبيخات', en: 'Kuwait City, Shuwaikh, Kaifan, Rawda, Surra, Yarmouk, Sulaibikhat' },
   { gov: 'Hawalli', schema: 'Hawalli', ar: 'حولي: السالمية، الجابرية، الرميثية، بيان، مشرف، سلوى', en: 'Hawalli, Salmiya, Jabriya, Rumaithiya, Bayan, Mishref, Salwa' },
   { gov: 'Farwaniya', schema: 'Al Farwaniyah', ar: 'الفروانية: الري، خيطان، جليب الشيوخ، العارضية، الأندلس، الرقعي', en: 'Farwaniya, Al Rai, Khaitan, Jleeb Al-Shuyoukh, Ardiya, Andalous, Riggae' },
   { gov: 'Ahmadi', schema: 'Al Ahmadi', ar: 'الأحمدي: الفحيحيل، المنقف، المهبولة، أبو حليفة، الفنطاس، صباح الأحمد', en: 'Ahmadi, Fahaheel, Mangaf, Mahboula, Abu Halifa, Fintas, Sabah Al-Ahmad' },
-  { gov: 'Jahra', schema: 'Al Jahra', ar: 'الجهراء: سعد العبدالله، القصر، النعيم، العيون، الصليبية', en: 'Jahra, Saad Al-Abdullah, Qasr, Naeem, Oyoun, Sulaibiya' },
+  { gov: 'Jahra', schema: 'Al Jahra', ar: 'الجهراء: أمغرة، سعد العبدالله، القصر، النعيم، العيون، الصليبية', en: 'Jahra, Amghara, Saad Al-Abdullah, Qasr, Naeem, Oyoun, Sulaibiya' },
   { gov: 'Mubarak Al-Kabeer', schema: 'Mubarak Al-Kabeer', ar: 'مبارك الكبير: القرين، العدان، القصور، صباح السالم، المسيلة، أبو فطيرة', en: 'Mubarak Al-Kabeer, Qurain, Adan, Qusour, Sabah Al-Salem, Messila, Abu Fatira' },
 ];
 
@@ -212,8 +223,8 @@ function build(lang, file) {
       <ul class="rows">
         <li><span>${t('البريد', 'Email')}</span><a class="lat" href="mailto:${EMAIL}">${EMAIL}</a></li>
         <li><span>${t('إنستغرام', 'Instagram')}</span><a class="lat" href="${INSTAGRAM}" target="_blank" rel="noopener">${HANDLE}</a></li>
-        <li><span>${t('العنوان', 'Address')}</span><a href="${MAP}" target="_blank" rel="noopener">${t('الري، الكويت', 'Al Rai, Kuwait')}</a></li>
-        <li><span>${t('ساعات العمل', 'Hours')}</span><span>${t('8 ص – 8 م، يومياً عدا الجمعة', '8 am – 8 pm, every day except Friday')}</span></li>
+        ${BRANCHES.map(b => `<li><span>${t('فرع ' + b.ar, b.en + ' branch')}</span><span>${b.hours[ar ? 0 : 1]} · <a href="${b.map}" target="_blank" rel="noopener">${t('الخريطة', 'Map')}</a></span></li>`).join('\n        ')}
+        <li><span>${t('أيام العمل', 'Open')}</span><span>${t('يومياً عدا الجمعة', 'Every day except Friday')}</span></li>
       </ul>
     </div>
   </div>
@@ -344,7 +355,7 @@ function build(lang, file) {
 <section class="section band-bone" id="areas">
   <div class="container">
     ${ruleHead(4, 'أين نعمل', 'Where we work', ['جميع محافظات الكويت', 'All six Kuwait governorates'])}
-    <p class="lead" style="padding-top:36px;max-width:60ch">${t('نبيع ونركّب ونصون المكيفات في محافظات الكويت الست، ومقرّنا في الري.', 'We sell, install and maintain air conditioning in all six Kuwait governorates, from our base in Al Rai.')}</p>
+    <p class="lead" style="padding-top:36px;max-width:60ch">${t('نبيع ونركّب ونصون المكيفات في محافظات الكويت الست، من فرعينا في الري وأمغرة.', 'We sell, install and maintain air conditioning in all six Kuwait governorates, from our branches in Al Rai and Amghara.')}</p>
     <div style="padding-top:28px">${rows(AREAS.map(a => [ar ? a.ar : a.en, a.gov]))}</div>
   </div>
 </section>`;
@@ -468,7 +479,7 @@ function build(lang, file) {
   <div class="container">
     ${ruleHead(1, 'من نحن', 'Who we are', null)}
     <div class="prose">
-      <p>${t('الباز الهندسية شركة تكييف في الكويت. نبيع ونركّب الوحدات الجديدة، ونستبدل ونشتري القديمة، ونصونها جميعاً، للمنازل والمكاتب والمعارض والمدارس والعيادات في جميع محافظات الكويت.', 'ALBAZ Engineering is an air conditioning company in Kuwait. We sell and install new units, replace and buy old ones, and maintain them all, for homes, offices, showrooms, schools and clinics in every Kuwait governorate.')}</p>
+      <p>${t(`الباز الهندسية شركة تكييف في الكويت منذ ${FOUNDED}، ولها فرعان في الري وأمغرة. نبيع ونركّب الوحدات الجديدة، ونستبدل ونشتري القديمة، ونصونها جميعاً، للمنازل والمكاتب والمعارض والمدارس والعيادات في جميع محافظات الكويت.`, `ALBAZ Engineering has been an air conditioning company in Kuwait since ${FOUNDED}, with branches in Al Rai and Amghara. We sell and install new units, replace and buy old ones, and maintain them all, for homes, offices, showrooms, schools and clinics in every Kuwait governorate.`)}</p>
       <p>${t('نعمل على أنظمة السبليت والشباك والكاسيت والمخفي والباكج وVRF، ونخزّن قطع الغيار اللازمة لها.', 'We work on split, window, cassette, ducted, package and VRF systems, and stock the spare parts they need.')}</p>
     </div>
   </div>
@@ -529,15 +540,28 @@ function build(lang, file) {
     telephone: TEL, email: EMAIL,
     contactPoint: { '@type': 'ContactPoint', telephone: TEL, email: EMAIL, contactType: 'customer service', areaServed: 'KW', availableLanguage: ['Arabic', 'English'] },
     description: 'Air conditioning company in Kuwait: new AC units sold and installed, old units replaced and bought back, central and ducted systems, VRF, ducting, AC maintenance contracts, AC repair and spare parts. شركة تكييف في الكويت: بيع مكيفات جديدة، استبدال وشراء المكيفات القديمة، صيانة وإصلاح مكيفات سبليت وسنترال وVRF.',
-    address: { '@type': 'PostalAddress', addressLocality: 'Al Rai', addressRegion: 'Al Farwaniyah', addressCountry: 'KW' },
+    foundingDate: FOUNDED,
+    address: { '@type': 'PostalAddress', ...BRANCHES[0].address, addressCountry: 'KW' },
     hasMap: MAP, sameAs: [INSTAGRAM],
-    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '20:00' }],
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: WEEK, opens: BRANCHES[0].opens, closes: BRANCHES[0].closes }],
     areaServed: [{ '@type': 'Country', name: 'Kuwait' }, ...AREAS.map(a => ({ '@type': 'AdministrativeArea', name: a.schema + ' Governorate, Kuwait' }))],
     knowsLanguage: ['ar', 'en'],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Air conditioning services',
       itemListElement: SERVICES.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.en.t, alternateName: s.ar.t, url: urlOf(lang, PAGES[s.id].slug), areaServed: 'Kuwait' } })) },
   };
-  const ld = [business, ...extraLd];
+  // The second branch, as its own place, on the pages that describe the company.
+  const second = BRANCHES[1];
+  const branch = {
+    '@context': 'https://schema.org', '@type': 'HVACBusiness', '@id': SITE + '/#' + second.id,
+    name: 'Al Baz Engineering, ' + second.en + ' branch', alternateName: 'الباز الهندسية، فرع ' + second.ar,
+    parentOrganization: { '@id': SITE + '/#business' }, url: SITE + '/', image: SITE + '/img/og.jpg',
+    telephone: TEL, email: EMAIL,
+    address: { '@type': 'PostalAddress', ...second.address, addressCountry: 'KW' },
+    geo: { '@type': 'GeoCoordinates', latitude: second.geo[0], longitude: second.geo[1] },
+    hasMap: second.map,
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: WEEK, opens: second.opens, closes: second.closes }],
+  };
+  const ld = [business, ...(['index.html', 'about.html', 'contact.html'].includes(file) ? [branch] : []), ...extraLd];
   if (file === 'index.html') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/',
     name: 'Al Baz Engineering', alternateName: ['ALBAZ Engineering', 'الباز الهندسية'], inLanguage: ['ar', 'en'], publisher: { '@id': SITE + '/#business' } });
   if (sid) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -617,9 +641,9 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${BO
    the same facts as the pages. Update it whenever hours, phone or services change. */
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Al Baz Engineering (الباز الهندسية)
 
-> Air conditioning (HVAC) company in Kuwait. Sells and installs new AC units, replaces old units, buys used and old AC units, and provides central AC and VRF systems, ducting, maintenance contracts, repair and spare parts. Based in Al Rai, working in all six Kuwait governorates.
+> Air conditioning (HVAC) company in Kuwait. Sells and installs new AC units, replaces old units, buys used and old AC units, and provides central AC and VRF systems, ducting, maintenance contracts, repair and spare parts. In business since ${FOUNDED}, with branches in Al Rai and Amghara, working in all six Kuwait governorates.
 
-شركة تكييف في الكويت: بيع وتركيب مكيفات جديدة، استبدال المكيفات القديمة، شراء المكيفات المستعملة، تكييف مركزي (سنترال) وأنظمة VRF، دكت، عقود صيانة، تصليح مكيفات وقطع غيار. المقر في الري، والعمل في جميع محافظات الكويت.
+شركة تكييف في الكويت: بيع وتركيب مكيفات جديدة، استبدال المكيفات القديمة، شراء المكيفات المستعملة، تكييف مركزي (سنترال) وأنظمة VRF، دكت، عقود صيانة، تصليح مكيفات وقطع غيار. تعمل منذ ${FOUNDED}، ولها فرعان في الري وأمغرة، والعمل في جميع محافظات الكويت.
 
 ## Services
 ${SERVICES.map(s => `- [${s.en.t}](${urlOf('en', PAGES[s.id].slug)}): ${PAGES[s.id].en.intro}`).join('\n')}
@@ -631,13 +655,13 @@ ${SERVICES.map(s => `- [${s.ar.t}](${urlOf('ar', PAGES[s.id].slug)}): ${PAGES[s.
 All six Kuwait governorates:
 ${AREAS.map(a => `- ${a.gov}: ${a.en}`).join('\n')}
 
-## Hours
-Saturday to Thursday, 8 am to 8 pm (Kuwait time). Closed on Friday.
+## Branches and hours
+Both branches are open Saturday to Thursday (Kuwait time) and closed on Friday.
+${BRANCHES.map(b => `- ${b.en} branch: ${b.address.streetAddress ? b.address.streetAddress + ', ' : ''}${b.address.addressLocality}, Kuwait. Open ${b.hours[1].replace(' – ', ' to ')}. Map: ${b.map}`).join('\n')}
 
 ## Contact
 - Phone: ${PHONE}
 - Email: ${EMAIL}
-- Address: Al Rai, Kuwait. Map: ${MAP}
 - Instagram: ${INSTAGRAM}
 - Free quote: ${urlOf('en', 'contact.html')}
 

@@ -79,3 +79,7 @@ name and phone as the site, verify the site in Google Search Console and submit 
 - **Photos.** Pages load light WebP copies. After adding or changing a photo in `img/photos`, run `npm install --no-save sharp` then `node tools/images.js`, then rebuild. This also remakes `img/og.jpg`, the picture shown when a link is shared.
 - **Business facts for machines.** Every page carries the business details as structured data (name, phone, address, hours, service area, services). `llms.txt` states the same facts in plain text for AI assistants, and `robots.txt` allows search and AI crawlers. All three are written by `tools/build.js`, so a change to the phone, hours or address in that file updates them everywhere.
 - **Only confirmed facts.** No prices, guarantees, response times, review scores or years in business unless the business has confirmed them.
+
+## Branches, phone and founding year (updated 2026-12-25)
+
+The main phone number (`PHONE`, `TEL`), the founding year (`FOUNDED`) and the two branches (`BRANCHES`: Al Rai and Amghara, each with hours and a map link) are constants at the top of `tools/build.js`. Change them there and rebuild; the contact block, the business data in each page and `llms.txt` all read from them. The branch hours also appear in one FAQ answer in `tools/service-pages.js` (spare parts page).

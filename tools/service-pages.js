@@ -206,7 +206,7 @@ module.exports = {
       faq: [
         ['هل تبيعون قطع الغيار للمقاولين وفرق الصيانة؟', 'نعم. القطع متوفرة في المخزون لفنيّينا ولمقاولين وفرق صيانة آخرين.'],
         ['كيف أعرف القطعة المناسبة لمكيفي؟', 'أرسل صورة للوحة بيانات الوحدة، وفيها الماركة والموديل، وصورة للقطعة القديمة إن أمكن، فنحدد القطعة المطابقة.'],
-        ['أين تقع الباز الهندسية وما ساعات العمل؟', 'في منطقة الري بالكويت. نعمل من 8 صباحاً إلى 8 مساءً يومياً عدا الجمعة.'],
+        ['أين تقع الباز الهندسية وما ساعات العمل؟', 'لنا فرعان في الكويت: الري، من 8 صباحاً إلى 8 مساءً، وأمغرة، من 7 صباحاً إلى 5 مساءً. نعمل يومياً عدا الجمعة.'],
       ],
     },
     en: {
@@ -217,7 +217,7 @@ module.exports = {
       faq: [
         ['Do you sell spare parts to contractors and maintenance teams?', 'Yes. Parts are in stock for our own technicians and for other contractors and maintenance teams.'],
         ['How do I find the right part for my AC?', 'Send a photo of the unit’s nameplate, which shows the brand and model, and a photo of the old part if you can. We match the part from those.'],
-        ['Where is Al Baz Engineering and when is it open?', 'In Al Rai, Kuwait. We are open 8 am to 8 pm every day except Friday.'],
+        ['Where is Al Baz Engineering and when is it open?', 'We have two branches in Kuwait: Al Rai, open 8 am to 8 pm, and Amghara, open 7 am to 5 pm. Both are open every day except Friday.'],
       ],
     },
   },
